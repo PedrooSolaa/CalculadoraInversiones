@@ -4,19 +4,32 @@
 // - inversionAnual: The amount invested every year
 // - interes: The expected (annual) rate of return
 // - duracion: The investment duracion (time frame)
+
+type InvestmentParams = {
+  inversionInicial: number;
+  inversionAnual: number;
+  interes: number;
+  duracion: number;
+};
 export function calculateInvestmentResults({
-  inversionInicial: number,
-  inversionAnual :number ,
-  interes: number,
-  duracion: number,
-}) {
-  const annualData = [];
-  let investmentValue = inversionInicial;
-  let investmentCapital = inversionInicial;
-  let totalInterest = 0;
+  inversionInicial,
+  inversionAnual,
+  interes,
+  duracion,
+}: InvestmentParams) {
+  const annualData: {
+    year: number;
+    investmentValue: number;
+    interest: number;
+    totalinterest: number;
+    investmentCapital: number;
+  }[] = [];
+  let investmentValue: number = inversionInicial;
+  let investmentCapital: number = inversionInicial;
+  let totalInterest: number = 0;
   //console.log(investmentValue);
-  for (let i = 0; i < duracion; i++) {
-    const interestEarnedInYear = investmentValue * (interes / 100);
+  for (let i: number = 0; i < duracion; i++) {
+    const interestEarnedInYear: number = investmentValue * (interes / 100);
     investmentValue += interestEarnedInYear + inversionAnual;
     totalInterest += interestEarnedInYear;
     investmentCapital += inversionAnual;
