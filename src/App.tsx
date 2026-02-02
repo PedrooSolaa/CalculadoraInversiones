@@ -1,35 +1,48 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import Header from "./components/Header";
+import UserInput from "./components/UserInput";
+import Results from "./components/Results";
+import { calculateInvestmentResults } from "./util/calculos";
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [userInput, setUserInput] = useState({
+    inversionInicial: 10000,
+    inversionAnual: 1200,
+    interes: 6,
+    duracion: 10,
+  });
+
+  const inputIsValid = userInput.duracion >= 1;
+
+  function handleChange(inputIdentifier: string, newValue: string) {
+    setUserInput((prevUserInput) => {
+      return {
+        ...prevUserInput,
+        [inputIdentifier]: +newValue,
+      };
+    });
+  }
+
+  const resultsData = inputIsValid
+    ? calculateInvestmentResults(userInput)
+    : [];
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <Header />
+      <UserInput userInput={userInput} onChange={handleChange} />
+      {!inputIsValid && (
+        <p className="center">Por favor, introduce una duración mayor a 0.</p>
+      )}
+      {inputIsValid && (
+        <Results
+          results={resultsData}
+          inversionInicial={userInput.inversionInicial}
+        />
+      )}
     </>
-  )
+  );
 }
 
-export default App
+export default App;
